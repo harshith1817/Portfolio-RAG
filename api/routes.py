@@ -1,6 +1,11 @@
 from fastapi import APIRouter
 
+from agent.agent import PortfolioAgent
+from api.schemas import ChatRequest, ChatResponse
+
 router = APIRouter()
+
+agent = PortfolioAgent()
 
 
 @router.get("/")
@@ -15,3 +20,11 @@ def health():
     return {
         "status": "healthy"
     }
+
+
+@router.post("/chat", response_model=ChatResponse)
+def chat(request: ChatRequest):
+
+    answer = agent.chat(request.question)
+
+    return ChatResponse(answer=answer)
