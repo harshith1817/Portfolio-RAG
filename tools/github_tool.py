@@ -6,6 +6,34 @@ class GitHubTool:
     def __init__(self):
         self.service = GitHubService()
 
-    def get_project_context(self, project_name: str):
+    def execute(self, action: str, parameters: dict):
 
-        return self.service.get_project(project_name)
+        if action == "project":
+            return self.service.get_project(
+                parameters["repository"]
+            )
+
+        elif action == "portfolio_file":
+            return self.service.get_portfolio_file(
+                parameters["section"]
+            )
+
+        elif action == "repositories":
+            return self.service.get_repositories()
+
+        elif action == "repository":
+            return self.service.get_repository(
+                parameters["repository"]
+            )
+
+        elif action == "languages":
+            return self.service.get_languages(
+                parameters["repository"]
+            )
+
+        elif action == "readme":
+            return self.service.get_readme(
+                parameters["repository"]
+            )
+
+        raise ValueError(f"Unsupported GitHub action: {action}")

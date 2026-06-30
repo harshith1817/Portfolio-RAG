@@ -105,24 +105,32 @@
 
 
 
-from agent.response_generator import ResponseGenerator
-from agent.planner import Planner
-from agent.executor import Executor
+# from agent.response_generator import ResponseGenerator
+# from agent.planner import Planner
+# from agent.executor import Executor
 
-planner = Planner()
-executor = Executor()
-generator = ResponseGenerator()
+# planner = Planner()
+# executor = Executor()
+# generator = ResponseGenerator()
 
-query = "Tell me about my Portfolio project."
-# query = "What did frontend deployed of portfolio project?"
+# query = "Tell me about my Portfolio project."
+# # query = "What did frontend deployed of portfolio project?"
 
-plan = planner.plan(query)
+# plan = planner.plan(query)
 
-contexts = executor.execute(plan)
+# contexts = executor.execute(plan)
 
-answer = generator.generate(
-    query=query,
-    contexts=contexts
-)
+# answer = generator.generate(
+#     query=query,
+#     contexts=contexts
+# )
 
-print(answer)
+# print(answer)
+
+
+
+from services.github_service import GitHubService
+
+service = GitHubService()
+
+print(service.get_portfolio_file("projects")[:500])
