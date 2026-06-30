@@ -37,10 +37,92 @@
 
 
 
-from tools.github_tool import GitHubTool
+# from tools.github_tool import GitHubTool
 
-tool = GitHubTool()
+# tool = GitHubTool()
 
-project = tool.get_project_context("Portfolio")
+# project = tool.get_project_context("Portfolio")
 
-print(project)
+# print(project)
+
+
+
+# from agent.router import AgentRouter
+
+# router = AgentRouter()
+
+# print(router.route("Tell me about your Portfolio project"))
+
+# print(router.route("What certifications do you have?"))
+
+# print(router.route("Tell me about your education"))
+
+
+
+# from agent.planner import Planner
+# from agent.executor import Executor
+
+# planner = Planner()
+
+# executor = Executor()
+
+# plan = planner.plan(
+#     "Tell me about my Portfolio project."
+# )
+
+# contexts = executor.execute(plan)
+
+# print(contexts)
+
+
+
+# from agent.planner import Planner
+
+# planner = Planner()
+
+# plan = planner.plan(
+#     "Tell me about my Portfolio project."
+# )
+
+# print(plan)
+
+
+
+# from agent.planner import Planner
+# from agent.executor import Executor
+
+# planner = Planner()
+# executor = Executor()
+
+# plan = planner.plan(
+#     "Tell me about my Portfolio project."
+# )
+
+# contexts = executor.execute(plan)
+
+# print(contexts)
+
+
+
+
+from agent.response_generator import ResponseGenerator
+from agent.planner import Planner
+from agent.executor import Executor
+
+planner = Planner()
+executor = Executor()
+generator = ResponseGenerator()
+
+query = "Tell me about my Portfolio project."
+# query = "What did frontend deployed of portfolio project?"
+
+plan = planner.plan(query)
+
+contexts = executor.execute(plan)
+
+answer = generator.generate(
+    query=query,
+    contexts=contexts
+)
+
+print(answer)

@@ -1,10 +1,12 @@
 from core.github_client import GitHubClient
+from parser.github_readme_parser import GitHubReadmeParser
 
 
 class GitHubService:
 
     def __init__(self):
         self.client = GitHubClient()
+        self.parser = GitHubReadmeParser()
 
     def get_repositories(self):
         return self.client.get_repositories()
@@ -13,14 +15,16 @@ class GitHubService:
         return self.client.get_repository(repository_name)
 
     def get_readme(self, repository_name: str):
-        return self.client.get_readme(repository_name)
-    
+        raw_readme = self.client.get_readme(repository_name)
+        return self.parser.parse(raw_readme)
+
     def get_languages(self, repository_name: str):
         return self.client.get_languages(repository_name)
     
     def get_project(self, repository_name: str):
         repository = self.client.get_repository(repository_name)
         readme = self.client.get_readme(repository_name)
+        parsed_readme = self.parser.parse(readme)
         languages = self.client.get_languages(repository_name)
         return {
             "name": repository["name"],
@@ -30,5 +34,5 @@ class GitHubService:
             "url": repository["html_url"],
             "updated_at": repository["updated_at"],
             "topics": repository.get("topics", []),
-            "readme": readme
+            "readme": parsed_readme
         }
