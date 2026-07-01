@@ -1,9 +1,8 @@
 fastapi
-uvicorn
-python-dotenv
-pydantic
-requests
-groq
-pypdf
-rapidfuzz
-PyMuPDF
+uvicorn[standard]
+transformers
+sentence-transformers
+scikit-learn
+spacy
+torch
+datasets
