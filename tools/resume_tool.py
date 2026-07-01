@@ -9,22 +9,12 @@ class ResumeTool(BaseTool):
 
     def execute(self, action: str, parameters: dict):
 
-        if action == "education":
-            return self.service.get_education()
+        resume = self.service.get_resume()
 
-        elif action == "skills":
-            return self.service.get_skills()
+        if action == "summary":
+            return resume
 
-        elif action == "experience":
-            return self.service.get_experience()
-
-        elif action == "projects":
-            return self.service.get_projects()
-
-        elif action == "certifications":
-            return self.service.get_certifications()
-
-        elif action == "summary":
-            return self.service.get_resume_summary()
+        if action in resume:
+            return resume[action]
 
         raise ValueError(f"Unsupported Resume action: {action}")

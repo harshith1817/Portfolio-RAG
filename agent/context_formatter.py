@@ -1,3 +1,6 @@
+import json
+
+
 class ContextFormatter:
 
     def format(self, contexts):
@@ -8,47 +11,34 @@ class ContextFormatter:
 
             tool = context["tool"].upper()
 
-            formatted.append(f"\n========== {tool} ==========\n")
+            formatted.append(f"\n========== {tool} ==========\n\n")
 
             result = context["result"]
 
             if isinstance(result, dict):
 
-                for key, value in result.items():
+                formatted.append(
+                    json.dumps(
+                        result,
+                        indent=4,
+                        ensure_ascii=False
+                    )
+                )
 
-                    formatted.append(f"{key}:\n{value}\n")
+            elif isinstance(result, list):
+
+                formatted.append(
+                    json.dumps(
+                        result,
+                        indent=4,
+                        ensure_ascii=False
+                    )
+                )
 
             else:
 
-                formatted.append(f"{result}\n")
+                formatted.append(str(result))
 
-        return "\n".join(formatted)
-    
-# class ContextFormatter:
+            formatted.append("\n")
 
-#     def format(self, contexts):
-
-#         sections = []
-
-#         for context in contexts:
-
-#             tool = context["tool"]
-
-#             result = context["result"]
-
-#             if tool == "github":
-#                 sections.append(
-#                     self._format_github(result)
-#                 )
-
-#             elif tool == "resume":
-#                 sections.append(
-#                     self._format_resume(result)
-#                 )
-
-#             elif tool == "portfolio":
-#                 sections.append(
-#                     self._format_portfolio(result)
-#                 )
-
-#         return "\n\n".join(sections)
+        return "".join(formatted)

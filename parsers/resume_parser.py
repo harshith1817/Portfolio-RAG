@@ -1,6 +1,7 @@
 import json
 import fitz
 
+from utils.json_parser import JSONParser
 from llm.client import LLMClient
 from agent.system_prompts.resume_parser_prompt import (
     RESUME_PARSER_PROMPT,
@@ -46,7 +47,7 @@ class ResumeParser:
         response = self.llm.generate(messages)
 
         try:
-            return json.loads(response)
+            return JSONParser.parse(response)
 
         except Exception:
 

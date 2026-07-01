@@ -1,39 +1,47 @@
-# from core.config import MODEL_NAME
-# print(MODEL_NAME)
-
-
-
-# from core.github_client import GitHubClient
+# from clients.github_client import GitHubClient
 
 # client = GitHubClient()
 
 # repos = client.get_repositories()
 
+# print(f"Found {len(repos)} repositories\n")
+
 # for repo in repos:
 #     print(repo["name"])
+    
+    
+    
+
+# from services.github_service import GitHubService
+
+# service = GitHubService()
+
+# print(service.get_portfolio_file("projects")[:500])
 
 
 
-# from core.github_client import GitHubClient
 
-# client = GitHubClient()
+# from services.resume_service import ResumeService
 
-# readme = client.get_readme("Portfolio")
+# service = ResumeService()
 
-# print(readme)
+# resume = service.get_resume()
+
+# print(resume)
 
 
 
-# from core.github_client import GitHubClient
 
-# client = GitHubClient()
+# from tools.resume_tool import ResumeTool
 
-# repo = client.get_repository("Portfolio")
+# tool = ResumeTool()
 
-# print(repo["name"])
-# print(repo["language"])
-# print(repo["description"])
-# print(repo["html_url"])
+# print(
+#     tool.execute(
+#         "skills",
+#         {}
+#     )
+# )
 
 
 
@@ -41,39 +49,15 @@
 
 # tool = GitHubTool()
 
-# project = tool.get_project_context("Portfolio")
-
-# print(project)
-
-
-
-# from agent.router import AgentRouter
-
-# router = AgentRouter()
-
-# print(router.route("Tell me about your Portfolio project"))
-
-# print(router.route("What certifications do you have?"))
-
-# print(router.route("Tell me about your education"))
-
-
-
-# from agent.planner import Planner
-# from agent.executor import Executor
-
-# planner = Planner()
-
-# executor = Executor()
-
-# plan = planner.plan(
-#     "Tell me about my Portfolio project."
+# print(
+#     tool.execute(
+#         "portfolio_file",
+#         {
+#             "section": "projects"
+#         }
+#     )[:1000]
 # )
 
-# contexts = executor.execute(plan)
-
-# print(contexts)
-
 
 
 # from agent.planner import Planner
@@ -81,56 +65,153 @@
 # planner = Planner()
 
 # plan = planner.plan(
-#     "Tell me about my Portfolio project."
+#     "Tell me about your Portfolio AI Agent"
 # )
 
 # print(plan)
 
 
 
-# from agent.planner import Planner
-# from agent.executor import Executor
+from agent.executor import Executor
 
-# planner = Planner()
-# executor = Executor()
+plan = {
+    "plan": [
+        {
+            "tool": "github",
+            "action": "portfolio_file",
+            "parameters": {
+                "section": "projects"
+            }
+        }
+    ]
+}
 
-# plan = planner.plan(
-#     "Tell me about my Portfolio project."
-# )
+executor = Executor()
 
-# contexts = executor.execute(plan)
+contexts = executor.execute(plan)
 
 # print(contexts)
 
 
 
 
-# from agent.response_generator import ResponseGenerator
-# from agent.planner import Planner
+
+# from services.github_service import GitHubService
+
+# service = GitHubService()
+
+# print(
+#     service.get_portfolio_file("projects")
+# )
+
+
+
+# from tools.github_tool import GitHubTool
+
+# tool = GitHubTool()
+
+# print(
+#     tool.execute(
+#         "portfolio_file",
+#         {
+#             "section": "projects"
+#         }
+#     )
+# )
+
+
+
+
+
 # from agent.executor import Executor
+# from agent.context_formatter import ContextFormatter
 
-# planner = Planner()
+# plan = {
+#     "plan": [
+#         {
+#             "tool": "github",
+#             "action": "portfolio_file",
+#             "parameters": {
+#                 "section": "projects"
+#             }
+#         }
+#     ]
+# }
+
 # executor = Executor()
-# generator = ResponseGenerator()
-
-# query = "Tell me about my Portfolio project."
-# # query = "What did frontend deployed of portfolio project?"
-
-# plan = planner.plan(query)
 
 # contexts = executor.execute(plan)
 
-# answer = generator.generate(
-#     query=query,
-#     contexts=contexts
+# formatter = ContextFormatter()
+
+# formatted_context = formatter.format(contexts)
+
+# print(formatted_context)
+
+
+
+
+# from agent.response_generator import ResponseGenerator
+
+# generator = ResponseGenerator()
+
+# print(
+#     generator.generate(
+#         # "Tell me about your Portfolio AI Agent",
+#         # "When did harshith use github lately",
+#         "what is his recent project",
+#         contexts
+#     )
 # )
 
-# print(answer)
+
+
+from agent.portfolio_agent import PortfolioAgent
+
+agent = PortfolioAgent()
+
+response = agent.chat(
+    "Tell me about your ML Drift Monitor project."
+    # "What certifications does harshith have?"
+)
+
+print(response)
 
 
 
-from services.github_service import GitHubService
 
-service = GitHubService()
 
-print(service.get_portfolio_file("projects")[:500])
+# from agent.executor import Executor
+# from agent.context_formatter import ContextFormatter
+# from agent.response_generator import ResponseGenerator
+
+# plan = {
+#     "plan": [
+#         {
+#             "tool": "github",
+#             "action": "portfolio_file",
+#             "parameters": {
+#                 "section": "projects"
+#             }
+#         }
+#     ]
+# }
+
+# executor = Executor()
+# contexts = executor.execute(plan)
+
+# formatter = ContextFormatter()
+# formatted = formatter.format(contexts)
+
+# print("========== CONTEXT ==========")
+# print(formatted)
+
+# generator = ResponseGenerator()
+
+# response = generator.generate(
+#     "Tell me about your ML Drift Monitor project.",
+#     contexts
+# )
+
+# print("\n========== RESPONSE ==========")
+# print(response)

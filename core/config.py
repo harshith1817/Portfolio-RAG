@@ -13,4 +13,3 @@ MODEL_NAME = os.getenv("MODEL_NAME")
 GITHUB_TOKEN = os.getenv("GITHUB_TOKEN")
 GITHUB_USERNAME = os.getenv("GITHUB_USERNAME")
 GITHUB_PORTFOLIO_REPOSITORY = "Portfolio"
-RESUME_PATH = "Frontend/src/pages/Resume/Resume.pdf"

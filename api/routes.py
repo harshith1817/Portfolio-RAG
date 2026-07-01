@@ -1,6 +1,6 @@
 from fastapi import APIRouter
 
-from agent.agent import PortfolioAgent
+from agent.portfolio_agent import PortfolioAgent
 from api.schemas import ChatRequest, ChatResponse
 
 router = APIRouter()

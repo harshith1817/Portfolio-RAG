@@ -2,7 +2,9 @@ import base64
 
 from clients.github_client import GitHubClient
 from parsers.github_readme_parser import GitHubReadmeParser
+from parsers.portfolio_parser import PortfolioParser
 from core.config import GITHUB_PORTFOLIO_REPOSITORY
+from core.repository_resolver import RepositoryResolver
 
 
 class GitHubService:
@@ -19,24 +21,28 @@ class GitHubService:
 
     def __init__(self):
         self.client = GitHubClient()
-        self.parser = GitHubReadmeParser()
+        self.readme_parser = GitHubReadmeParser()
+        self.portfolio_parser = PortfolioParser()
+        self.repository_resolver = RepositoryResolver()
+        self._portfolio_cache = {}
+        self._repositories_cache = None
 
-    # ---------------------------------------------------------
-    # Repository APIs
-    # ---------------------------------------------------------
-
+    # def get_repositories(self):
+    #     return self.client.get_repositories()
     def get_repositories(self):
-        return self.client.get_repositories()
+
+        if self._repositories_cache is not None:
+            return self._repositories_cache
+
+        self._repositories_cache = self.client.get_repositories()
+
+        return self._repositories_cache
 
     def get_repository(self, repository_name: str):
         return self.client.get_repository(repository_name)
 
     def get_languages(self, repository_name: str):
         return self.client.get_languages(repository_name)
-
-    # ---------------------------------------------------------
-    # README
-    # ---------------------------------------------------------
 
     def get_readme(self, repository_name: str):
 
@@ -46,34 +52,37 @@ class GitHubService:
             response["content"]
         ).decode("utf-8")
 
-        return self.parser.parse(content)
-
-    # ---------------------------------------------------------
-    # Portfolio Source Files
-    # ---------------------------------------------------------
+        return self.readme_parser.parse(content)
 
     def get_portfolio_file(self, section: str):
 
-        path = self.PORTFOLIO_FILES.get(section.lower())
+        if section in self._portfolio_cache:
+            return self._portfolio_cache[section]
 
-        if path is None:
-            raise ValueError(f"Unknown portfolio section: {section}")
+        path = self.PORTFOLIO_FILES[section]
 
-        response = self.client.get_file_content(
+        jsx = self.client.get_file_content(
             repository_name=self.PORTFOLIO_REPOSITORY,
             path=path
         )
 
-        return base64.b64decode(
-            response["content"]
-        ).decode("utf-8")
+        parsed = self.portfolio_parser.parse(
+            section=section,
+            jsx=jsx
+        )
 
-    # ---------------------------------------------------------
-    # Project Context
-    # ---------------------------------------------------------
+        self._portfolio_cache[section] = parsed
+
+        return parsed
 
     def get_project(self, repository_name: str):
 
+        repositories = self.get_repositories()
+
+        repository_name = self.repository_resolver.resolve(
+            repository_name,
+            repositories
+        )
         repository = self.get_repository(repository_name)
         readme = self.get_readme(repository_name)
         languages = self.get_languages(repository_name)

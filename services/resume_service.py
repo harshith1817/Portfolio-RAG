@@ -1,12 +1,11 @@
 from core.config import GITHUB_PORTFOLIO_REPOSITORY
 from clients.github_client import GitHubClient
 from parsers.resume_parser import ResumeParser
-from core.config import RESUME_PATH
-
-RESUME_PATH = RESUME_PATH
 
 class ResumeService:
 
+    RESUME_PATH = "Frontend/src/pages/Resume/Resume.pdf"
+    
     def __init__(self):
         self.client = GitHubClient()
         self.parser = ResumeParser()
