@@ -1,4 +1,4 @@
-from parser.portfolio_parser import PortfolioParser
+from parsers.portfolio_parser import PortfolioParser
 from services.portfolio_service import PortfolioService
 
 

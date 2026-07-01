@@ -1,4 +1,5 @@
 import requests
+import base64
 
 from core.config import GITHUB_TOKEN, GITHUB_USERNAME
 
@@ -58,6 +59,25 @@ class GitHubClient:
         return self._get(
             f"/repos/{GITHUB_USERNAME}/{repository_name}/readme"
         )
+
+    def get_file_bytes(
+        self,
+        repository_name: str,
+        path: str,
+        branch: str = "main"
+    ):
+        """
+        Fetch any file from GitHub and return its raw bytes.
+        Useful for PDFs, images, etc.
+        """
+
+        response = self.get_file_content(
+            repository_name=repository_name,
+            path=path,
+            branch=branch
+        )
+
+        return base64.b64decode(response["content"])
 
     def get_file_content(
         self,

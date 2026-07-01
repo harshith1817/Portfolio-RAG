@@ -1,7 +1,8 @@
+from tools.base_tool import BaseTool
 from services.github_service import GitHubService
 
 
-class GitHubTool:
+class GitHubTool(BaseTool):
 
     def __init__(self):
         self.service = GitHubService()

@@ -1,4 +1,5 @@
 import json
+from utils.json_parser import JSONParser
 
 
 class JSONParser:
@@ -16,4 +17,4 @@ class JSONParser:
 
         response = response.strip()
 
-        return json.loads(response)
+        return JSONParser.parse(response)

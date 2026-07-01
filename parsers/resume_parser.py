@@ -1,34 +1,55 @@
-from io import BytesIO
-from pypdf import PdfReader
+import json
+import fitz
+
+from llm.client import LLMClient
+from agent.system_prompts.resume_parser_prompt import (
+    RESUME_PARSER_PROMPT,
+)
 
 
 class ResumeParser:
 
-    def parse(self, pdf_data: bytes) -> str:
-        """
-        Extracts text from a PDF.
+    def __init__(self):
+        self.llm = LLMClient()
 
-        Parameters
-        ----------
-        pdf_data : bytes
-            PDF file in bytes.
+    def _extract_text(self, pdf_bytes: bytes):
 
-        Returns
-        -------
-        str
-            Extracted text.
-        """
-
-        pdf_stream = BytesIO(pdf_data)
-
-        reader = PdfReader(pdf_stream)
+        document = fitz.open(
+            stream=pdf_bytes,
+            filetype="pdf"
+        )
 
         text = ""
 
-        for page in reader.pages:
-            page_text = page.extract_text()
+        for page in document:
+            text += page.get_text()
 
-            if page_text:
-                text += page_text + "\n"
+        document.close()
 
-        return text.strip()
+        return text
+
+    def parse(self, pdf_bytes: bytes):
+
+        resume_text = self._extract_text(pdf_bytes)
+
+        messages = [
+            {
+                "role": "system",
+                "content": RESUME_PARSER_PROMPT
+            },
+            {
+                "role": "user",
+                "content": resume_text
+            }
+        ]
+
+        response = self.llm.generate(messages)
+
+        try:
+            return json.loads(response)
+
+        except Exception:
+
+            return {
+                "summary": resume_text
+            }

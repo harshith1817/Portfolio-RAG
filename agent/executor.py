@@ -13,24 +13,14 @@ class Executor:
 
         for step in plan["plan"]:
 
-            tool = self.registry.get_tool(
-                step["tool"]
-            )
+            tool = self.registry.get_tool(step["tool"])
 
             if tool is None:
                 continue
 
-            action = getattr(
-                tool,
-                step["action"],
-                None
-            )
-
-            if action is None:
-                continue
-
-            result = action(
-                **step["parameters"]
+            result = tool.execute(
+                action=step["action"],
+                parameters=step.get("parameters", {})
             )
 
             contexts.append({

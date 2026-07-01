@@ -1,17 +1,30 @@
-from parser.resume_parser import ResumeParser
+from tools.base_tool import BaseTool
 from services.resume_service import ResumeService
 
 
-class ResumeTool:
+class ResumeTool(BaseTool):
 
     def __init__(self):
-
         self.service = ResumeService()
 
-        self.parser = ResumeParser()
+    def execute(self, action: str, parameters: dict):
 
-    def get_resume_context(self):
+        if action == "education":
+            return self.service.get_education()
 
-        pdf = self.service.get_resume_pdf()
+        elif action == "skills":
+            return self.service.get_skills()
 
-        return self.parser.parse(pdf)
+        elif action == "experience":
+            return self.service.get_experience()
+
+        elif action == "projects":
+            return self.service.get_projects()
+
+        elif action == "certifications":
+            return self.service.get_certifications()
+
+        elif action == "summary":
+            return self.service.get_resume_summary()
+
+        raise ValueError(f"Unsupported Resume action: {action}")
